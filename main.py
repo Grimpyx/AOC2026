@@ -4,8 +4,8 @@ import importlib.util
 import argparse
 import time
 
-init_files_to_create = ["session_cookie", "identity", "inputs/sample.txt"]
 init_directories_to_create = ["inputs", "code"]
+init_files_to_create = ["session_cookie", "identity", "inputs/sample.txt"]
 
 def read_sample(cache_dir: str = "inputs") -> str:
     input_file_path = Path(cache_dir) / f"sample.txt"
@@ -50,22 +50,22 @@ def read_input(year: int, day: int, cache_dir: str = "inputs") -> str:
 
         return text
 
-def init_repo():
-    for file_name in init_files_to_create:
-        file = open(file_name, 'a')
-        file.close()
-    
+def init():
     for file_name in init_directories_to_create:
         path = Path(file_name)
         if not path.exists():
             path.mkdir(parents=True)
+    
+    for file_name in init_files_to_create:
+        file = open(file_name, 'a')
+        file.close()
 
 def get_path(day: int) -> Path:
     return Path("code") / f"code{day}.py"
 
 
 def create_day(day: int):
-    init_repo()
+    init()
 
     # Ensure code file exists
     code_path = get_path(day)
@@ -102,7 +102,7 @@ def run_day(day: int, use_sample):
     t0 = time.perf_counter()
     output_part_1, output_part_2 = run_function(data) # performs "run"
     elapsed_ms = (time.perf_counter() - t0) * 1000
-    
+
     print(f"=== Day {day} took {elapsed_ms:.5f} ms. Data: {"sample" if use_sample else "input"}")
     print(f" >  Part 1: {output_part_1}")
     print(f" >  Part 2: {output_part_2}")

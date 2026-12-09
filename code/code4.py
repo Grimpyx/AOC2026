@@ -79,7 +79,7 @@ def part2(data) -> int | str:
                 break
 
         if returned_length != -1:
-            #print(f" Found: {len(pattern)}, {pattern}")
+            print(f" Found: {len(pattern)}, {pattern}")
             break
 
     # Here we should have a valid pattern.
